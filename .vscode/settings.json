@@ -1,4 +1,5 @@
 {
+    "tinymist.rootPath": "${workspaceFolder}",
     "plantuml.exportFormat": "svg",
     "plantuml.exportOutDir": ".",
     "plantuml.exportSubFolder": false
