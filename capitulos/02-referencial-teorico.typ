@@ -1,66 +1,44 @@
-// capitulos/02-referencial-teorico.typ — Capítulo 2: Referencial teórico.
-// Recursos do template demonstrados aqui: todas as formas de citação da NBR 10520:2023
-// (#cite, #prose, @chave, localizador, múltiplas fontes, #apud, #citacao-curta, #citacao-longa).
 // Os trabalhos correlatos têm capítulo próprio: capitulos/03-trabalhos-correlatos.typ.
-// Pode ser aberto sozinho no preview: o #show: capitulo.with(...) aplica o estilo e a numeração.
-// Rótulos de outros capítulos aparecem como ‹rótulo› em vermelho; no main.typ, saem certos.
+// O #show aplica o estilo e a numeração no preview independente do capítulo.
 #import "../ifbasaj-tcc/imports.typ": *
 #show: capitulo.with(numero: 2)
 
 = Referencial teórico <cap-referencial>
 
-#orientacao[
-  Cada seção DEVE se ligar a um objetivo específico ou a uma decisão do trabalho, com
-  fontes acadêmicas e atuais que dialoguem entre si. NÃO DEVE descrever o sistema do
-  aluno nem trazer resultados, nem ser "colcha de retalhos", um parágrafo por autor. Os títulos das seções podem ser adaptados ao tema.
-]
+Este capítulo apresenta os conceitos que orientam a elaboração das atividades com circuitos lógicos e a verificação do comportamento esperado desses circuitos. A fundamentação começa pelas operações que as portas realizam e pela composição dessas operações em circuitos combinacionais.
 
 == Conceitos da área do problema <sec-conceitos>
 
-#orientacao[Conceitos da área do problema indispensáveis para entender o restante do texto.]
+=== Portas lógicas e circuitos combinacionais <sec-portas-logicas>
 
-// Citação indireta parentética: autor e ano entre parênteses, ao fim da frase.
-A engenharia de software reúne práticas para produzir software de qualidade com custo previsível #cite("sommerville2011").
+No projeto lógico digital, os sinais são representados por valores binários, 0 e 1. Uma porta lógica recebe um ou mais desses valores e calcula um valor de saída de acordo com uma operação booleana. No recorte deste trabalho, as portas AND (conjunção), OR (disjunção inclusiva) e XOR (disjunção exclusiva) têm duas entradas. A AND produz 1 quando ambas as entradas valem 1, a OR quando pelo menos uma vale 1 e a XOR quando as entradas têm valores diferentes. A porta NOT (negação) tem uma única entrada e inverte seu valor, produzindo 1 para a entrada 0 e 0 para a entrada 1 #cite("terman2017", supplement: [aula 4]).
 
-// Citação indireta narrativa: o autor entra no fluxo do texto.
-Segundo #prose("wazlawick2014"), a pesquisa em computação deve deixar claro qual problema resolve e como a solução será avaliada.
+Uma tabela-verdade associa cada combinação de entradas ao valor esperado em cada saída. Como cada uma das $n$ entradas pode assumir dois valores, há $2^n$ combinações possíveis #cite("terman2017", supplement: [aula 4]). A @tab-portas-binarias reúne as quatro combinações das portas de duas entradas. Quando ambas as entradas valem 1, a OR produz 1 e a XOR produz 0.
 
-// Com localizador (página): vale para as duas formas.
-Funções pequenas facilitam a leitura do código #cite("martin2008", supplement: [p. 34]). Na forma narrativa, #prose("martin2008", supplement: [p. 34]) defende o mesmo ponto.
+#tabela(
+  caption: [Tabela-verdade das portas AND, OR e XOR de duas entradas],
+  source: [Elaboração própria com base em #prose("terman2017", supplement: [aula 4]).],
+  columns: 5,
+  align: center,
+  header: ([$A$], [$B$], [AND], [OR], [XOR]),
+  ([0], [0], [0], [0], [0]),
+  ([0], [1], [0], [1], [1]),
+  ([1], [0], [0], [1], [1]),
+  ([1], [1], [1], [1], [0]),
+) <tab-portas-binarias>
 
-// Atalho: @chave do .bib funciona como #cite("chave").
-Essa visão é compartilhada por outros autores @newman2021.
+Em um circuito combinacional, uma vez estabilizada a saída, seu valor é determinado pela combinação atual das entradas. Em circuitos sequenciais, o estado armazenado também pode influenciar a saída #cite("terman2017", supplement: [aula 6]). Este trabalho considera circuitos combinacionais acíclicos, cujas conexões impedem que a saída de uma porta volte a alimentar sua própria entrada, mesmo que passe por outras portas. Para calcular as saídas esperadas, considera-se cada entrada conectada a um valor binário definido.
 
-// Múltiplas fontes: separadas por ponto e vírgula, na ordem alfabética.
-Há convergência na literatura sobre a importância da modularidade #cite("martin2008", "newman2021", "sommerville2011").
+Por exemplo, a função $Y = A and not B$ pode ser implementada com uma porta NOT ligada à entrada $B$. A saída dessa porta e o valor de $A$ alimentam uma porta AND. Quando $A = 1$ e $B = 0$, a NOT produz 1 e a AND recebe dois valores iguais a 1. Assim, $Y = 1$. Nas demais combinações, pelo menos uma das entradas da AND vale 0 e a saída $Y$ vale 0.
 
-// Citação de citação (apud): só quando você NÃO teve acesso à obra original.
-// Autor e ano do original vão como texto; a chave é da obra que você leu, e só ela entra nas
-// Referências. Sempre que conseguir o original, cite-o diretamente.
-O custo de corrigir um defeito cresce à medida que o projeto avança #apud("Boehm", "1981", "sommerville2011", supplement: [p. 23]). Na forma narrativa, #apud("Boehm", "1981", "sommerville2011", narrativo: true) chega à mesma conclusão.
+Calcular as saídas a partir das regras das portas permite preparar exercícios de previsão e montagem de circuitos. Os valores obtidos também fornecem uma referência independente para verificar se o LogicGates produz a saída esperada em cada combinação testada.#footnote[A redação inicial e a revisão desta subseção contaram com apoio do Codex, ferramenta de inteligência artificial generativa.]
+
+// Próxima subseção: aprendizagem baseada em jogos e relação entre objetivos e atividades.
 
 == Tecnologias utilizadas <sec-tecnologias>
 
-#orientacao[
-  Explique por que cada tecnologia importa para o problema; NÃO DEVE virar tutorial nem manual de
-  instalação. NÃO DEVE usar blog ou documentação de fornecedor como única base de conceito
-  central. A justificativa da escolha fica na @sec-ferramentas (Metodologia).
-]
-
-// Citação direta curta (até 3 linhas): entre aspas, com página.
-Para #prose("newman2021", supplement: [p. 2]), microsserviços são #citacao-curta[trecho transcrito literalmente da obra, com até três linhas]. Se a obra for estrangeira e você traduzir o trecho, acrescente "tradução nossa" no localizador.
-
-// Citação direta longa (4 linhas ou mais): recuo de 4 cm, fonte 10, sem aspas.
-#citacao-longa(autor: "Martin", ano: "2009", pagina: "11")[
-  Texto transcrito literalmente da obra, com quatro linhas ou mais. Use este formato apenas quando
-  a formulação exata do autor for indispensável; na maior parte do referencial, prefira citações
-  indiretas, que mostram que você compreendeu e sintetizou a fonte. #lorem(20)
-]
-
-#lorem(40)
+#orientacao[Apresentar as características do jogo e da plataforma de modificação relevantes para representar e manipular circuitos. A justificativa das escolhas fica na @sec-ferramentas.]
 
 == Engenharia de software <sec-engenharia>
 
-#orientacao[Conceitos de engenharia de software que o trabalho aplica: processo, requisitos, arquitetura, testes.]
-
-#lorem(60)
+#orientacao[Fundamentar a especificação e a verificação funcional das regras do simulador. Os procedimentos e os resultados dos testes têm seções próprias.]
